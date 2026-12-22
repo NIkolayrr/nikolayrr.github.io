@@ -55,8 +55,6 @@
   .interior .scenery::after {
     background: linear-gradient(to bottom, rgba(var(--shade), .78), var(--paper) 18rem);
   }
-  .interior.illustrated .scenery { height: clamp(18rem, 42svh, 29rem); }
-  .interior.illustrated main { margin-top: 0; }
 }
 
 // On portrait screens, place the painting above the text.
@@ -83,5 +81,30 @@
 }
 
 @media (max-width: 960px) {
-  .interior.illustrated { @include scene-banner; }
+  .interior.illustrated {
+    @include scene-banner;
+    main { margin-top: 0; }
+    .scenery {
+      height: clamp(15rem, 35svh, 25rem);
+      --crop: right 55%;
+    }
+    .scenery[data-scene='courtyard'] { --crop: right 20%; }
+
+    // Keep the lit part of each painting in frame, including its animated layer.
+    .scenery img, .scenery canvas, .scenery::after {
+      left: auto;
+      max-width: none;
+      width: clamp(100%, 156%, 42rem);
+    }
+    .scenery::after {
+      background:
+        linear-gradient(to top, var(--paper), rgba(var(--shade), .82) 3rem, transparent 8rem),
+        linear-gradient(to bottom, var(--paper) 2.75rem, transparent 7rem),
+        linear-gradient(to right, var(--paper) 34%, transparent 56%);
+    }
+  }
+}
+
+@media (max-width: 960px) and (max-height: 480px) {
+  .interior.illustrated .scenery { height: 12rem; }
 }
