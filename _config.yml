@@ -18,8 +18,8 @@
 # You can create any custom variable you would like, and they will be accessible
 # in the templates via {{ site.myvariable }}.
 
-title: Nikolay Rangelov - Software Developer
-author: Nikolay Rangelov
+title: Nikolay - Software Developer
+author: Nikolay
 email: nikolay.r.rangelov@gmail.com
 description: > # this means to ignore newlines until "baseurl:"
 show_excerpts: true # set to true to show excerpts on the homepage

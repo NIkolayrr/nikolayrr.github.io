@@ -1,41 +1,20 @@
-{% case include.name | downcase %} {% when "moon" %}
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
->
-  <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {% case include.name %}
+    {% when "moon" %}
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+    {% when "sun" %}
+      <circle cx="12" cy="12" r="4.25"/>
+      <path d="M12 1v2.5M12 20.5V23M4.2 4.2 6 6M18 18l1.8 1.8M1 12h2.5M20.5 12H23M4.2 19.8 6 18M18 6l1.8-1.8"/>
+    {% when "mail" %}
+      <rect x="2" y="5" width="20" height="14" rx="1"/>
+      <path d="m3 6 9 7 9-7"/>
+    {% when "github" %}
+      <path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.1.79-.25.79-.56v-2.17c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.26 3.38.96.11-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.73 0-1.27.45-2.3 1.19-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11 11 0 0 1 5.8 0c2.22-1.5 3.19-1.19 3.19-1.19.64 1.6.24 2.78.12 3.07a4.49 4.49 0 0 1 1.19 3.11c0 4.45-2.72 5.43-5.31 5.72.42.36.79 1.06.79 2.14v3.22c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/>
+    {% when "external" %}
+      <path d="M5 19 19 5M6 5h13v13" stroke-width="2"/>
+    {% when "pause" %}
+      <path d="M9 5v14m6-14v14" stroke-width="2.5"/>
+    {% when "play" %}
+      <path d="M7 4v16l13-8Z" fill="currentColor" stroke="none"/>
+  {% endcase %}
 </svg>
-{% when "sun" %}
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="20"
-  height="20"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  aria-hidden="true"
->
-  <circle cx="12" cy="12" r="5" />
-  <path d="M12 1v2" />
-  <path d="M12 21v2" />
-  <path d="M4.22 4.22l1.42 1.42" />
-  <path d="M18.36 18.36l1.42 1.42" />
-  <path d="M1 12h2" />
-  <path d="M21 12h2" />
-  <path d="M4.22 19.78l1.42-1.42" />
-  <path d="M18.36 5.64l1.42-1.42" />
-</svg>
-{% else %}
-<span class="icon icon-{{ include.name | downcase }}" aria-hidden="true"></span>
-{% endcase %}

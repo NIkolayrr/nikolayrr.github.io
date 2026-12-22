@@ -1,0 +1,87 @@
+.scenery {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.scenery img, .scenery canvas, .scenery::after {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: var(--crop, 70% center);
+}
+
+.scenery::after {
+  content: '';
+  background:
+    linear-gradient(to right, var(--paper) 10%, rgba(var(--shade), .97) 48%, rgba(var(--shade), .42)),
+    linear-gradient(to top, var(--paper), transparent 30%, transparent 70%, var(--paper));
+}
+
+.home .scenery { position: absolute; --crop: 64% 25%; }
+
+.illustrated .scenery::after {
+  background:
+    linear-gradient(to top, var(--paper), rgba(var(--shade), .5) 6%, transparent 22%),
+    linear-gradient(to bottom, var(--paper), transparent 19%),
+    linear-gradient(to right, var(--paper) 5%, rgba(var(--shade), .88) 50%, transparent 71%);
+}
+
+[data-theme='dark'] .home .scenery::after {
+  background:
+    linear-gradient(to top, var(--paper), rgba(var(--shade), .76) 7%, transparent 26%),
+    linear-gradient(to bottom, rgba(var(--shade), .8), transparent 18%),
+    linear-gradient(to right, rgba(var(--shade), .72), rgba(var(--shade), .45) 35%, transparent 60%);
+}
+
+@media (max-aspect-ratio: 5/4) {
+  .home .scenery { --crop: 55% center; }
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .home .scenery { --crop: right 23%; }
+}
+
+@media (max-width: 960px) {
+  .interior .scenery {
+    position: absolute;
+    height: 22rem;
+    --crop: right top;
+  }
+  .interior .scenery::after {
+    background: linear-gradient(to bottom, rgba(var(--shade), .78), var(--paper) 18rem);
+  }
+  .interior.illustrated .scenery { height: clamp(18rem, 42svh, 29rem); }
+  .interior.illustrated main { margin-top: 0; }
+}
+
+// On portrait screens, place the painting above the text.
+@mixin scene-banner {
+  .masthead { position: absolute; inset: 0 0 auto; }
+  .scenery {
+    position: relative;
+    margin-bottom: -3.5rem;
+    --crop: 92% center;
+  }
+  .scenery img, .scenery canvas {
+    top: 2.5rem;
+    height: calc(100% - 2.5rem);
+  }
+  .scenery::after {
+    background:
+      linear-gradient(to top, var(--paper), rgba(var(--shade), .8) 3.5rem, transparent 11rem),
+      linear-gradient(to bottom, var(--paper) 2.5rem, transparent 9.5rem);
+  }
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  html[data-theme] .home { @include scene-banner; }
+}
+
+@media (max-width: 960px) {
+  .interior.illustrated { @include scene-banner; }
+}

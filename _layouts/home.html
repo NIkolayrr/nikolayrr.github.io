@@ -2,12 +2,18 @@
 layout: default
 title: Home
 ---
-
-<div class="home">
-  <h1><span class="hand">👋</span> Hi, <span class="smaller-heading">my name is Nikolay</span></h1>
-  <h4>I am a mobile/web developer, passionate about creating applications that solve real-world problems.</h4>
-  <div class="social">
-    {% include icon-link.html url="https://github.com/nikolayrr" file="../assets/icons/github.svg" alt="link to github"
-    %}
+<div class="introduction">
+  <h1>Glad you stopped by.</h1>
+  <p class="summary">I’m Nikolay, a software developer. This is where I share what I build, what I learn, and what interests me.</p>
+  <div class="actions">
+    <a href="mailto:{{ site.email }}">
+      {% include icon.html name="mail" %}
+      Get in touch
+    </a>
+    <a href="https://github.com/nikolayrr" target="_blank" rel="noopener">
+      {% include icon.html name="github" %}
+      GitHub
+      {% include icon.html name="external" %}
+    </a>
   </div>
 </div>

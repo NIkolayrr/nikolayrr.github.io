@@ -1,0 +1,97 @@
+.home main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3.6vh var(--inset) 15vh;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  color: var(--accent);
+  font-weight: 500;
+  letter-spacing: .29em;
+  margin: 0 0 clamp(1.25rem, 3.3vh, 2.5rem);
+}
+
+// A stepped line ending in a diamond.
+.eyebrow::before, .introduction h1::before {
+  display: block;
+  color: var(--accent);
+  content: '';
+  width: 4.5rem;
+  height: 13px;
+  background: currentColor;
+  clip-path: polygon(0 45%, 83% 45%, 91% 0, 100% 50%, 91% 100%, 83% 55%, 0 55%,
+    0 45%, 10% 45%, 10% 15%, 71% 15%, 71% 24%, 10% 24%, 10% 45%);
+}
+
+.introduction h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 3.95vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+
+.introduction h1::before { margin-bottom: .45em; }
+
+.summary {
+  margin: 1.2em 0;
+  font-size: clamp(1.125rem, 1.45vw, 1.5rem);
+  max-width: 22em;
+  line-height: 1.55;
+  text-wrap: balance;
+}
+
+.actions, .actions a {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.actions a {
+  gap: .55rem;
+  min-height: 44px;
+  color: var(--text);
+  font-size: 1rem;
+}
+.actions a:hover { text-decoration: underline; }
+.actions svg { width: 18px; height: 18px; color: var(--accent); }
+.actions svg:last-child:not(:first-child) { width: 12px; margin-left: -.25em; }
+
+@media (max-aspect-ratio: 5/4), (max-width: 940px) {
+  .summary { max-width: 19em; }
+}
+
+@media (min-aspect-ratio: 2/1) {
+  .home main { padding: 1rem var(--inset) 12vh; }
+}
+
+@media (max-aspect-ratio: 1/1), (max-width: 700px) {
+  .home main { flex: 0 0 auto; padding: 0 0 7vh; }
+  .home .scenery { flex: 1; min-height: 17rem; }
+  .introduction { padding: 0 var(--inset); width: 100%; }
+  .introduction h1 { font-size: clamp(1.75rem, 8.5vw, 3rem); }
+  .introduction h1::before, .eyebrow::before { width: 3rem; }
+  .eyebrow { font-size: .6875rem; gap: .7rem; margin-bottom: 1rem; }
+  .summary { font-size: 1.125rem; margin: 1rem 0; max-width: 22em; }
+}
+
+@media (max-height: 700px) {
+  .home .masthead { padding: .75rem 0; }
+  .home main { padding-bottom: 5vh; }
+  .summary { margin: .8rem 0; font-size: 1rem; }
+  .home .scenery { min-height: 15rem; }
+}
+
+@media (max-height: 480px) and (min-width: 701px) {
+  .home .masthead { padding: .5rem 0; }
+  .home main { padding-top: .5rem; }
+  .summary { margin: .55rem 0; }
+}

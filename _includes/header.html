@@ -1,13 +1,23 @@
-<header class="site-header" role="banner">
-  <div class="wrapper">
-    <button id="theme-toggle" class="theme-toggle icon-link" aria-label="Toggle theme">
-      <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true"
-        >{% include icon.html name="moon" %}</span
-      >
-      <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true"
-        >{% include icon.html name="sun" %}</span
-      >
-      <span class="sr-only">Toggle theme</span>
+<header class="masthead">
+  <nav aria-label="Main" class="menu">
+    <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+    {% assign menu_pages = site.pages | where: 'showInMenu', true | sort: 'title' %}
+    {% for item in menu_pages %}
+      {% if item.url != '/' %}
+        <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title | escape }}</a>
+      {% endif %}
+    {% endfor %}
+  </nav>
+  <div class="preferences">
+    {% if page.scene %}
+      <button class="circle motion-toggle" type="button" aria-label="Pause background animation" hidden>
+        <span class="pause">{% include icon.html name="pause" %}</span>
+        <span class="play" hidden>{% include icon.html name="play" %}</span>
+      </button>
+    {% endif %}
+    <button class="circle theme-toggle" type="button" aria-label="Toggle light theme" hidden>
+      <span class="moon">{% include icon.html name="moon" %}</span>
+      <span class="sun">{% include icon.html name="sun" %}</span>
     </button>
   </div>
 </header>

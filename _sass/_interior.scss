@@ -1,0 +1,94 @@
+.interior main {
+  flex: 1;
+  width: 52%;
+  max-width: 46rem;
+  margin: clamp(2.5rem, 7vh, 6rem) var(--inset);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 961px) {
+  .interior.illustrated main { width: 43%; max-width: 40rem; }
+}
+
+.interior h1, .interior h2, .interior h3, .interior h4 {
+  color: var(--ink);
+  line-height: 1.18;
+  font-weight: 500;
+  margin: 1.6em 0 .6em;
+  text-wrap: balance;
+}
+
+.interior h1 {
+  margin: 0 0 .45em;
+  font-size: clamp(2.75rem, 5vw, 5.5rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+.interior h2, .post-content h1 { font-size: 1.8rem; }
+.interior h3 { font-size: 1.45rem; }
+.interior h4 { font-size: 1.25rem; }
+.interior p { margin: 0 0 1.2em; }
+.interior ul { padding-left: 1.25rem; }
+.interior li { margin: .45rem 0; }
+.interior a:hover { text-decoration-thickness: 2px; }
+.interior strong { font-weight: 600; }
+.interior p.eyebrow { margin-bottom: 1rem; }
+.endnote { padding: 2rem 0; font-size: .75rem; }
+.interior .post-title { font-size: clamp(2.25rem, 3.8vw, 4rem); }
+.post-header { margin-bottom: 2.5rem; }
+.post-content h1 { margin-top: 1.75em; }
+.post-meta, .reading-time { color: var(--accent); font-size: .95rem; }
+.reading-time::before { content: ' · '; margin: 0 .35rem; }
+.post-content img { margin: 1.75rem 0; height: auto; }
+.post-content img[alt='Mossway GIF'] { max-height: 34rem; }
+
+code {
+  color: var(--accent);
+  font-size: .9em;
+  font-family: ui-monospace, Menlo, monospace;
+}
+pre {
+  overflow-x: auto;
+  padding: 1.25rem;
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  font-size: .95rem;
+  line-height: 1.65;
+}
+pre code { color: var(--text); }
+.highlight .k, .highlight .kd, .highlight .nt, .highlight .nf { color: var(--accent); }
+.highlight .s, .highlight .s1, .highlight .s2 { color: #90d9bd; }
+[data-theme='light'] .highlight .s,
+[data-theme='light'] .highlight .s1,
+[data-theme='light'] .highlight .s2 { color: #116052; }
+
+.interior .digital-garden-list, .interior .post-list, .interior .reading-list ul {
+  padding: 0;
+  list-style: none;
+}
+.digital-garden-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem 1.4rem;
+}
+
+.post-list li, .reading-list li {
+  border-top: 1px solid var(--line);
+  padding: 1.25rem 0;
+}
+.interior .post-list h3, .reading-list li h2 { margin: .45rem 0 .8rem; }
+.post-link { color: var(--ink); text-decoration: none; }
+.post-link:hover { text-decoration: underline; }
+.reading-list li { display: flex; gap: 1.5rem; }
+.reading-list .img-container { flex: 0 0 6rem; height: 9rem; background: center/contain no-repeat; }
+.book-details p { font-size: 1rem; }
+.read-book { color: var(--accent); }
+.topic-header { margin-bottom: 2rem; }
+.topic-header a { display: inline-block; margin-bottom: 1rem; }
+
+@media (max-width: 960px) {
+  .interior main { width: auto; }
+  .endnote { font-size: .6875rem; letter-spacing: .08em; }
+  .reading-list .book-details h2 { font-size: 1.4rem; }
+}

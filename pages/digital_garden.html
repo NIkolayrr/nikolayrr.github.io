@@ -1,22 +1,18 @@
 ---
 title: Digital Garden
 layout: default
+scene: courtyard
 permalink: '/digital-garden/'
 showInMenu: true
 ---
 
-<h2>🌱 Notes, snippets and useful programming resources.</h2>
-<main class="topics-container">
-  <h3>Topics</h3>
-  <ul class="digital-garden-list">
-    {% for topic in site.data.topics %}
-    <li>
-      <a href="/digital-garden{{ topic.link }}"> {{ topic.name }} </a>
-    </li>
-    {% endfor %}
-  <ul>
-</main>
-<aside class="blog-container">
-  <h3>Blog</h3>
-  {% include blog.html %}
-</aside>
+<h1>Digital Garden</h1>
+<p>Notes, snippets and useful programming resources.</p>
+<h2>Topics</h2>
+<ul class="digital-garden-list">
+  {% for topic in site.data.topics %}
+    <li><a href="{{ '/digital-garden' | append: topic.link | append: '/' | relative_url }}">{{ topic.name }}</a></li>
+  {% endfor %}
+</ul>
+<h2>Blog</h2>
+{% include blog.html %}

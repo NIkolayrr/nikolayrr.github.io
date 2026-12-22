@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ page.lang | default: site.lang | default: 'en' }}" data-theme="dark">
+  {% include head.html %}
+  <body class="{% if page.layout == 'home' %}home{% else %}interior{% endif %}{% if page.scene %} illustrated{% endif %}">
+    {% include header.html %}
+    {% assign scene = page.scene | default: 'skyline' %}
+    <div class="scenery" data-scene="{{ scene }}" aria-hidden="true">
+      <img src="{{ '/assets/scenes/' | append: scene | append: '.webp' | relative_url }}" alt="" fetchpriority="high">
+      {% if page.scene %}<canvas width="1672" height="941"></canvas>{% endif %}
+    </div>
+    <main id="main">
+      {{ content }}
+    </main>
+    {% unless page.layout == 'home' %}
+      {% include footer.html %}
+    {% endunless %}
+  </body>
+</html>
