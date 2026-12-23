@@ -41,10 +41,29 @@
 .interior .post-title { font-size: clamp(2.25rem, 3.8vw, 4rem); }
 .post-header { margin-bottom: 2.5rem; }
 .post-content h1 { margin-top: 1.75em; }
+.post-content details { margin-bottom: 1.2em; }
+.post-content summary { cursor: pointer; color: var(--accent); padding: .5rem 0; }
 .post-meta, .reading-time { color: var(--accent); font-size: .95rem; }
 .reading-time::before { content: ' · '; margin: 0 .35rem; }
 .post-content img { margin: 1.75rem 0; height: auto; }
 .post-content img[alt='Mossway GIF'] { max-height: 34rem; }
+
+.app-demo {
+  width: 18.5rem;
+  max-width: 100%;
+  margin: 1.75rem auto;
+  font-size: .9375rem;
+}
+.post-content .app-demo img { width: 100%; margin: 0; border-radius: 1.75rem; }
+.app-demo figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 .75rem;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: .35rem;
+}
+.app-demo button { min-height: 44px; color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
 
 code {
   color: var(--accent);
